@@ -1,61 +1,50 @@
-# Exemplo: Compilação Separada em C
+# 💻 Projeto de Compilação Separada em C - Operações Aritméticas Estendidas
 
-Pequena demonstração de como separar **protótipos** (`.h`) e **implementações** (`.c`) usando `make` para automatizar a compilação. Ideal para estudantes que estão migrando de exemplos monolíticos para projetos modulares em C.
+Este projeto estende o exemplo inicial de compilação separada em C, modularizando um conjunto de operações aritméticas em arquivos independentes (`.c` e `.h`). [cite_start]A compilação é orquestrada pelo `Makefile` para garantir uma **recompilação eficiente**[cite: 9, 150].
 
-## Pré-requisitos
-- Compilador C compatível com C11 (ex.: `gcc` ou `clang`)
-- `make`
+## Operações Implementadas
 
-## Estrutura do Projeto
-```
-.
-├── main.c          # Programa principal
-├── soma.c/.h       # Função soma
-├── subtrai.c/.h    # Função subtrai
-├── Makefile        # Regras de compilação
-├── .gitignore      # Ignora artefatos de build
-└── README.md       # Guia do projeto
-```
+O programa `main` executa e imprime o resultado de seis operações no total, cada uma implementada em seu próprio módulo:
+
+1.  **Soma:** `int soma(int a, int b);`
+2.  **Subtração:** `int subtrai(int a, int b);`
+3.  **Multiplicação:** `int multiplica(int a, int b);`
+4.  **Divisão (Inteira):** `int divide(int a, int b);`
+5.  **Potência:** `int potencia(int base, int exp);`
+6.  **Fatorial:** `int fatorial(int n);`
 
 ## Como Compilar
-```bash
-make
-```
-Isso compila cada `.c` em um `.o` e depois gera o executável `main`.
+
+[cite_start]O projeto utiliza um `Makefile` com variáveis para gerenciar as dependências e a compilação [cite: 25-33].
+
+| Comando | Descrição |
+| :--- | :--- |
+| `make` | [cite_start]Compila o projeto a partir do zero ou recompila apenas os módulos que tiveram seus arquivos `.c` ou `.h` modificados[cite: 114]. Gera o executável **`main`**. |
+| `make all` | O mesmo que `make`. |
 
 ## Como Executar
-```bash
-make run
-```
-Saída esperada:
-```
-s = 3
-```
+
+Após a compilação, o executável `main` pode ser rodado diretamente ou usando o comando `make run`.
+
+| Comando | Descrição |
+| :--- | :--- |
+| `make run` | Executa o programa compilado (`./main`). |
+| `./main` | Executa o binário diretamente. |
+
+## Exemplo de Saída Completa
+
+Para os testes realizados no `main.c`, onde as variáveis são definidas como `int a = 5, b = 3`, a saída esperada é a seguinte:
+
+**Cálculos Detalhados:**
+* Soma (5 + 3) = 8
+* Subtração (5 - 3) = 2
+* Multiplicação (5 * 3) = 15
+* Divisão (5 / 3) = 1 (Divisão inteira)
+* Potência (5³ ) = 125
+* Fatorial (5!) = 120
 
 ## Como Limpar
-```bash
-make clean
-```
-Remove o executável e todos os objetos.
 
-## Conceitos Demonstrados
-- **Headers (`.h`)**: contêm apenas os protótipos e incluem *include guards* para evitar múltiplas inclusões (`soma.h`, `subtrai.h`).
-- **Implementações (`.c`)**: possuem o código real e incluem seu respectivo header para manter as assinaturas sincronizadas.
-- **Programa principal**: `main.c` inclui somente headers e coordena o fluxo chamando as funções de cada módulo.
-- **Makefile**: recompila apenas o necessário a cada alteração e oferece alvos utilitários (`run`, `clean`).
-
-## Próximos Passos Sugestões
-1. Criar novos módulos (ex.: `multiplica.c/.h`).
-2. Referenciar os novos headers em `main.c`.
-3. Adicionar os novos objetos no `Makefile`.
-4. Escrever casos de teste simples usando asserts ou uma mini suíte.
-
-## Publicando no GitHub
-1. Execute `git init` dentro desta pasta.
-2. Adicione os arquivos: `git add .`.
-3. Faça o primeiro commit: `git commit -m "Initial commit"`.
-4. Crie um repositório vazio no GitHub.
-5. Adicione o remoto: `git remote add origin git@github.com:SEU_USUARIO/SEU_REPO.git`.
-6. Envie o código: `git push -u origin main` (ou `master`, conforme o padrão do seu repositório).
-
-Bons estudos! 🚀
+| Comando | Descrição |
+| :--- | :--- |
+| `make clean` | Remove todos os arquivos objeto (`.o`) e o executável final (`main`), limpando o diretório[cite: 114]. |
